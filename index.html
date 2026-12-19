@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0f1e">
+<title>Johaanz iOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:radial-gradient(900px 500px at 50% -10%, #1a3a6b 0%, transparent 60%),linear-gradient(180deg,#0a1128 0%, #070b18 100%);color:#fff;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.container{width:min(680px,calc(100% - 32px));margin:auto;padding:22px 0 50px}
+.profile{background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px 22px 22px;text-align:center}
+.avatar{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(145deg,#3b82f6,#1e40af);border:4px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:42px;font-weight:900}
+.profile h1{font-size:28px}.profile p{color:#a8b2c8;font-size:13px;margin-top:4px}
+.socials{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.socials a{width:38px;height:38px;border-radius:10px;background:#1a2233;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center}
+.socials svg{width:20px;height:20px;display:block}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px;margin:18px 0}
+.tabs a{flex:1;text-align:center;padding:11px 0;border-radius:999px;font-size:13px;font-weight:700;color:#cbd5e1}
+.tabs a.active{background:linear-gradient(90deg,#67e8f9,#0ea5e9);color:#000}
+.search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:13px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.category{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);color:#cbd5e1;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer}
+.category.active{background:#fff;color:#000}
+.card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-bottom:12px}
+.icon{width:52px;height:52px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.icon svg{width:30px;height:30px}
+.icon.blue{background:#fff}.icon.green{background:#22c55e}.icon.orange{background:#fff}.icon.pink{background:#fdf2f8}.icon.gray{background:#e2e8f0}
+.icon.esign{background:#0ea5e9;color:#fff;font-weight:900;font-size:13px;font-style:italic}
+.info{flex:1;min-width:0}.info h3{font-size:14px;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.info p{font-size:11.5px;color:#9aa7bd;line-height:1.4}
+.badge{background:#f472b6;color:#fff;font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px}
+.check{color:#4ade80;font-weight:900}
+.btn{background:#0ea5e9;color:#fff;border:none;padding:9px 16px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:rgba(255,255,255,.10)}
+.featured{background:linear-gradient(135deg,#0ea5e9,#1d4ed8);border-radius:18px;padding:18px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.featured .info p{color:#e0f2fe;font-size:12px}.featured .btn{background:#fff;color:#0369a1}
+.section-title{font-size:18px;margin:24px 4px 12px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:4px;height:20px;background:#0ea5e9;border-radius:99px}
+.guide-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-bottom:12px}
+.guide-card small{color:#38bdf8;font-weight:800;font-size:10px;letter-spacing:1px}
+.guide-card h3{font-size:14px;margin:8px 0 6px}.guide-card p{font-size:12px;color:#9aa7bd;line-height:1.6}
+.no-results{display:none;text-align:center;color:#9aa7bd;font-size:13px;padding:20px}
+footer{text-align:center;color:#64748b;font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="profile"><div class="avatar">J</div><h1>Johaanz iOS</h1><p>El universo de iOS • Herramientas, perfiles y recursos para Apple</p>
+    <div class="socials">
+      <a href="#" title="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/></svg></a>
+      <a href="#" title="X"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#000"/><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></a>
+      <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3V9z" fill="#fff"/></svg></a>
+    </div>
+  </div>
+  <div class="tabs"><a href="#inicio" class="active">Home</a><a href="#descargas">Recursos</a><a href="#guia">Guía</a></div>
+  <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar recursos..."></div>
+  <div class="categories">
+    <button class="category active" data-filter="all">Todos</button>
+    <button class="category" data-filter="esign">ESign</button>
+    <button class="category" data-filter="dns">DNS</button>
+    <button class="category" data-filter="atajos">Atajos</button>
+    <button class="category" data-filter="perfiles">Perfiles</button>
+    <button class="category" data-filter="utilidades">Utilidades</button>
+  </div>
+  <div id="inicio">
+    <div class="featured">
+      <div class="icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0ea5e9" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" fill="none" stroke="#0ea5e9" stroke-width="1.5"/></svg></div>
+      <div class="info"><h3>CFDNS Configuration Profile</h3><p>Perfil DNS de WSF Team. Recomendado para tu iPhone.</p></div>
+      <a class="btn" href="https://wsfteam.xyz/files/configurationprofiles/cfdns-cp56.mobileconfig" target="_blank" rel="noopener">Instalar</a>
+    </div>
+    <div id="descargas">
+      <div class="card resource" data-category="dns">
+        <div class="icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#334155" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" fill="none" stroke="#334155" stroke-width="1.5"/><circle cx="18" cy="18" r="3" fill="#0ea5e9"/><path d="M16.5 18h3M18 16.5v3" stroke="#fff" stroke-width="1.5"/></svg></div>
+        <div class="info"><h3>CFDNS — WSF Team</h3><p>Perfil de configuración DNS para dispositivos Apple.</p></div>
+        <a class="btn" href="https://wsfteam.xyz/files/configurationprofiles/cfdns-cp56.mobileconfig" target="_blank" rel="noopener">Instalar</a>
+      </div>
+
+      <div class="card resource" data-category="atajos">
+        <div class="icon green"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#06b6d4"/><path d="M13 3L6 13h5l-1 8 7-10h-5l1-8z" fill="#fff"/></svg></div>
+        <div class="info"><h3>Atajos para iPhone</h3><p>Automatizaciones y accesos directos para iOS.</p></div>
+        <button class="btn ghost" onclick="soon()">Próximamente</button>
+      </div>
+
+      <div class="card resource" data-category="perfiles">
+        <div class="icon orange"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5" fill="#f97316"/><rect x="9" y="4" width="6" height="12" rx="1" fill="#fff"/><circle cx="12" cy="19" r="1" fill="#fff"/></svg></div>
+        <div class="info"><h3>Perfiles de configuración</h3><p>Recursos de configuración para dispositivos Apple.</p></div>
+        <button class="btn ghost" onclick="soon()">Próximamente</button>
+      </div>
+
+      <div class="card resource" data-category="utilidades">
+        <div class="icon pink"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#f472b6"/><circle cx="8" cy="9" r="1.5" fill="#fff"/><circle cx="15" cy="8" r="1.5" fill="#fff"/><circle cx="16" cy="14" r="1.5" fill="#fff"/><path d="M7 16c2-3 7-3 10 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="info"><h3>Personalización iOS</h3><p>Recursos visuales para personalizar tu experiencia.</p></div>
+        <button class="btn ghost" onclick="soon()">Próximamente</button>
+      </div>
+
+      <div class="card resource" data-category="utilidades">
+        <div class="icon gray"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="#fff" stroke="#334155" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="info"><h3>Herramientas iPhone</h3><p>Utilidades y guías para aprovechar mejor tu dispositivo.</p></div>
+        <button class="btn ghost" onclick="soon()">Próximamente</button>
+      </div>
+
+      <h2 class="section-title">ESign</h2>
+
+      <!-- 1 - OPCION 1 NUEVO -->
+      <div class="card resource" data-category="esign">
+        <div class="icon esign">ESign</div>
+        <div class="info"><h3>ESign (Opción 1) <span class="badge">NUEVO</span> <span class="check">✓</span></h3><p>Jiangsu Simcere • Instalación directa</p></div>
+        <a class="btn" href="itms-services://?action=download-manifest&url=https://website.khoindvn.io.vn/plists/kagnpjhmkmjp.plist">Instalar</a>
+      </div>
+
+      <!-- 2 - OPCION 2 NUEVO - CORREGIDO -->
+      <div class="card resource" data-category="esign">
+        <div class="icon esign">ESign</div>
+        <div class="info"><h3>ESign (Opción 2) <span class="badge">NUEVO</span> <span class="check">✓</span></h3><p>NongHyup • Instalación directa</p></div>
+        <a class="btn" href="itms-services://?action=download-manifest&url=https://raw.githubusercontent.com/davidum19/Delt4-OTA/refs/heads/main/nonge2/manifest.plist">Instalar</a>
+      </div>
+
+      <!-- 3 - FALTA LINK - OPCION 1 -->
+      <div class="card resource" data-category="esign">
+        <div class="icon esign">ESign</div>
+        <div class="info"><h3>ESign (Opción 1) <span class="check">✓</span></h3><p>Ecolab • Instalación directa</p></div>
+        <a class="btn" href="itms-services://?action=download-manifest&url=PEGA-AQUI-TU-PLIST-3">Instalar</a>
+      </div>
+
+      <!-- 4 - FALTA LINK - OPCION 2 -->
+      <div class="card resource" data-category="esign">
+        <div class="icon esign">ESign</div>
+        <div class="info"><h3>ESign (Opción 2) <span class="check">✓</span></h3><p>Ecolab • Instalación directa</p></div>
+        <a class="btn" href="itms-services://?action=download-manifest&url=PEGA-AQUI-TU-PLIST-4">Instalar</a>
+      </div>
+
+      <!-- 5 - FALTA LINK - iOS 27 -->
+      <div class="card resource" data-category="esign">
+        <div class="icon esign">ESign</div>
+        <div class="info"><h3>ESign (iOS 27) <span class="check">✓</span></h3><p>Compatible con iOS 27</p></div>
+        <a class="btn" href="itms-services://?action=download-manifest&url=PEGA-AQUI-TU-PLIST-5">Instalar</a>
+      </div>
+
+      <div class="no-results" id="noResults">No encontramos recursos que coincidan con tu búsqueda.</div>
+    </div>
+  </div>
+  <h2 class="section-title" id="guia">¿Cómo utilizar los recursos?</h2>
+  <div class="guide-card"><small>PASO 01 — EXPLORA</small><h3>Encuentra lo que buscas</h3><p>Utiliza las categorías o el buscador para localizar el recurso que necesitas.</p></div>
+  <div class="guide-card"><small>PASO 02 — DESCARGA</small><h3>Accede al recurso</h3><p>Abre el enlace desde tu iPhone y sigue las instrucciones correspondientes.</p></div>
+  <div class="guide-card"><small>PASO 03 — DISFRUTA</small><h3>Configura tu dispositivo</h3><p>Comprueba la información del recurso antes de instalarlo en tu dispositivo.</p></div>
+  <footer>© <span id="year"></span> Johaanz iOS. Todos los derechos reservados.</footer>
+</div>
+<script>
+const search=document.getElementById("search");
+const categoryButtons=document.querySelectorAll(".category");
+const resources=document.querySelectorAll(".resource");
+const noResults=document.getElementById("noResults");
+let currentFilter="all";
+function updateResources(){const query=search.value.toLowerCase().trim();let count=0;resources.forEach(r=>{const okCat=currentFilter==="all"||r.dataset.category===currentFilter;const okSearch=r.innerText.toLowerCase().includes(query);const visible=okCat&&okSearch;r.style.display=visible?"flex":"none";if(visible)count++;});noResults.style.display=count===0?"block":"none";}
+search.addEventListener("input",updateResources);
+categoryButtons.forEach(b=>{b.addEventListener("click",()=>{categoryButtons.forEach(i=>i.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;updateResources();})});
+function soon(){alert("Este recurso estará disponible próximamente en Johaanz iOS.");}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
+
+
+
